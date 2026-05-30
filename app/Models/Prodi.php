@@ -6,9 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Prodi extends Model
 {
+    protected $table = "prodis";
     protected $fillable = [
         "nama_prodi",
         "nama_kaprodi",
-        "alias_prodi"
+        "alias_prodi",
+        "photo_kaprodi"
     ];
 }

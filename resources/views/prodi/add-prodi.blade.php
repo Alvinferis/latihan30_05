@@ -22,7 +22,7 @@
                             </div>
                         @endif
 
-                        <form action="{{ route("prodi.store") }}" method="POST">
+                        <form action="{{ route("prodi.store") }}" method="POST" enctype="multipart/form-data">
                             @csrf
 
                             <!-- Input Nama Prodi -->
@@ -43,7 +43,17 @@
                                     <option value="MJ" {{ old('alias_prodi') == 'MJ' ? 'selected' : '' }}>MJ (Manajemen)</option>
                                 </select>
                             </div>
-
+                             <div class="mb-3">
+                                <label for="foto_kaprodi" class="form-label">
+                                    photo kaprodi</label>
+                                <input
+                                type="file"
+                                name="photo_kaprodi" 
+                                id="photo_kaprodi" 
+                                class="from-control"
+                                accept = "image/*"    
+                                placeholder="Masukkan nama prodi (cth: Sistem Informasi)" class="form-control" value="{{ old('foto_kaprodi') }}">
+                            </div>
                             <!-- Input Nama Kaprodi -->
                             <div class="mb-4">
                                 <label for="nama_kaprodi" class="form-label fw-semibold text-secondary">Nama Kaprodi</label>

@@ -13,9 +13,11 @@ return new class extends Migration
     {
         Schema::create('prodis', function (Blueprint $table) {
             $table->id();
+            $table->foreignid(Fakultas :: class)->nullable()->constrained('fakultas');
             $table->string('nama_prodi');
             $table->string('nama_kaprodi');
             $table->string('alias_prodi');
+            $table->string('photo_kaprodi')->nullable();
             $table->timestamps();
         });
     }
